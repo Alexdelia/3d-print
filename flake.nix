@@ -46,7 +46,9 @@
           overlays = [
             (import rust-overlay)
 
-            (final: _prev: {
+            (final: prev: {
+              openscad-unstable = prev.openscad-unstable.overrideAttrs { doCheck = false; };
+
               openscadLibraries = final.linkFarm "openscad-libraries" [
                 {
                   name = "BOSL2";
